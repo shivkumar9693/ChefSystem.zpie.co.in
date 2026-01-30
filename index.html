@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefSystem | The Future of Private Dining & Culinary Management</title>
+    <meta name="description" content="A revolutionary platform connecting elite chefs with food lovers. Secure, scalable, and automated.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --accent-gold: #f3cf7a;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(212, 175, 55, 0.2);
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Elements --- */
+        .glow-sphere {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(50px);
+        }
+
+        .glow-1 { top: -100px; left: -100px; }
+        .glow-2 { bottom: -100px; right: -100px; }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.7), var(--dark-bg)), 
+                        url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .gold-underline {
+            width: 80px;
+            height: 3px;
+            background: var(--primary-gold);
+            margin: 0 auto;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-gold);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            background: var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- Features Grid --- */
+        .features {
+            padding: 100px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-gold);
+        }
+
+        /* --- Tech Specs --- */
+        .tech-specs {
+            padding: 80px 0;
+            background-color: #050505;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .api-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            font-family: monospace;
+        }
+
+        .spec-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* --- Stats/Fundraising Section --- */
+        .investment-vision {
+            padding: 100px 0;
+            background: linear-gradient(rgba(212, 175, 55, 0.05), transparent);
+        }
+
+        .vision-flex {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .vision-text { flex: 1; min-width: 300px; }
+        .vision-metrics { flex: 1; min-width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+        .metric-item {
+            border-left: 2px solid var(--primary-gold);
+            padding-left: 1.5rem;
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-cta {
+            margin-bottom: 3rem;
+        }
+
+        .social-links {
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            margin: 0 15px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover { color: var(--primary-gold); }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .vision-flex { gap: 2rem; }
+            .vision-metrics { grid-template-columns: 1fr; }
+            .spec-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="container hero-content">
+            <h1 class="reveal">Elevating Private Gastronomy</h1>
+            <p class="reveal">ChefSystem is the world's most advanced management platform for the private chef economy. Scalable technology meets culinary excellence.</p>
+            <div class="reveal">
+                <a href="mailto:shivkumarthakur9693@gmail.com" class="btn btn-primary">Join the Vision</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>The Power of ChefSystem</h2>
+                <p>A full-stack ecosystem built for Chefs, Customers, and Global Scalability.</p>
+                <div class="gold-underline"></div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <span class="feature-icon">📍</span>
+                    <h3>Live Geo-Tracking</h3>
+                    <p>Precise `LocationUpdateDTO` integration with interactive maps. Automated geo-fencing for chef availability status.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Transactional Integrity</h3>
+                    <p>Integrated with Razorpay & Stripe. `PaymentVerificationRequestDTO` protocols ensure 100% secure financial settlements.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <span class="feature-icon">👨‍🍳</span>
+                    <h3>Chef Governance</h3>
+                    <p>Comprehensive availability management via REST APIs. Dynamic slot booking with `AvailabilitySlotDto` verification.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <span class="feature-icon">📊</span>
+                    <h3>Business Intel</h3>
+                    <p>Advanced admin dashboards with predictive analytics on user growth, kitchen earnings, and trend reporting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Tech Specs Section (from API_DOCUMENTATION) -->
+    <section class="tech-specs">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Enterprise-Grade Architecture</h2>
+                <p>Robust backend powered by Java Spring Boot & RBAC Security.</p>
+            </div>
+            
+            <div class="spec-list">
+                <div class="reveal">
+                    <h3 style="color: var(--primary-gold); margin-bottom: 1rem;">Role-Based Security</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Granular control across 4 distinct user tiers using Spring Security JWT/Session protocols.</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span class="api-badge">ROLE_CUSTOMER</span>
+                        <span class="api-badge">ROLE_CHEF</span>
+                        <span class="api-badge">ROLE_ADMIN</span>
+                        <span class="api-badge">ROLE_SUPER_ADMIN</span>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h3 style="color: var(--primary-gold); margin-bottom: 1rem;">RESTful API Infrastructure</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Documented endpoint architecture for mobile and web integration.</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span class="api-badge">/api/chef/availability</span>
+                        <span class="api-badge">/api/payments/verify</span>
+                        <span class="api-badge">/api/customer/location</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Vision -->
+    <section id="vision" class="investment-vision">
+        <div class="container">
+            <div class="vision-flex">
+                <div class="vision-text reveal">
+                    <h2>Our Fundraising Vision</h2>
+                    <p style="margin: 1.5rem 0;">We are seeking strategic capital to scale our proprietary booking engine globally. ChefSystem transforms the fragmented private cooking market into a high-growth digital asset.</p>
+                    <ul style="list-style: none; color: var(--text-muted);">
+                        <li style="margin-bottom: 10px;">✓ Validated Java Spring Boot & Spring Data JPA</li>
+                        <li style="margin-bottom: 10px;">✓ Production-Ready Razorpay & Stripe Integration</li>
+                        <li style="margin-bottom: 10px;">✓ Scalable Micro-service Ready Design</li>
+                    </ul>
+                </div>
+                <div class="vision-metrics reveal">
+                    <div class="metric-item">
+                        <span class="metric-number">99.9%</span>
+                        <p>Uptime Optimized</p>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">Multi</span>
+                        <p>Payment Support</p>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">Real-Time</span>
+                        <p>Websocket Alerts</p>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number">Secure</span>
+                        <p>RBAC Layering</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer>
+        <div class="container contact-cta reveal">
+            <h2>Invest in the Future of Food Tech</h2>
+            <div style="background: var(--card-bg); padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); display: inline-block; margin: 2rem 0;">
+                <p style="font-size: 1.2rem; margin-bottom: 1rem; color: #fff;">Direct Inquiry:</p>
+                <a href="mailto:shivkumarthakur9693@gmail.com" style="color: var(--primary-gold); font-size: 1.5rem; text-decoration: none; font-weight: 800;">shivkumarthakur9693@gmail.com</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/shiv-kumar-thakur-200284272/">LinkedIn</a>
+                <a href="https://github.com/shivkumar9693">Github</a>
+            </div>
+            
+            <p style="font-size: 0.8rem; color: var(--text-muted); opacity: 0.5;">
+                &copy; 2026 ChefSystem Technologies. Developed by Shiv Kumar Thakur. Built for professional culinary scales.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Reveal Animation on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        reveal(); // Initial check
+
+        // Parallax effect for glow spheres
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const spheres = document.querySelectorAll('.glow-sphere');
+            if(spheres[0]) spheres[0].style.transform = `translate(${x * 50}px, ${y * 50}px)`;
+            if(spheres[1]) spheres[1].style.transform = `translate(${-x * 50}px, ${-y * 50}px)`;
+        });
+    </script>
+</body>
+</html>
